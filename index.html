@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MQBS3010 ePortfolio — Md Mahdi Mahbub Rauf</title>
+
+<style>
+/* ── TOKENS ─────────────────────────────────────── */
+:root{
+  --ink:#16202E;
+  --white:#FFFFFF;
+  --off:#F7F5F1;
+  --mid:#EAE6DF;
+  --muted:#7A8492;
+  --gold:#B8935A;
+  --gold-light:#D4AF7A;
+  --navy:#1A2B4A;
+  --navy-mid:#243654;
+  --line:#DDDAD4;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --r:4px;
+}
+
+/* ── RESET ──────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--off);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:15px;font-weight:400}
+
+/* ── NAV ─────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 5vw;height:58px;
+  background:rgba(247,245,241,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.nav-logo{font-family:var(--serif);font-size:16px;color:var(--navy);letter-spacing:-.01em;line-height:1.2}
+.nav-logo span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:1px}
+.nav-links{display:flex;gap:0}
+.nav-links a{
+  text-decoration:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;color:var(--muted);padding:0 14px;height:58px;
+  display:flex;align-items:center;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav-links a:hover{color:var(--navy);border-bottom-color:var(--gold)}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero{
+  min-height:580px;
+  background:var(--navy);
+  display:grid;grid-template-columns:1fr 420px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(184,147,90,.12),transparent);
+  pointer-events:none;
+}
+.hero-content{
+  padding:80px 5vw 80px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:1;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  color:var(--gold-light);margin-bottom:24px;
+}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:var(--serif);font-size:58px;line-height:1.0;letter-spacing:-.02em;
+  font-weight:400;color:var(--white);margin-bottom:20px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.65);max-width:560px;line-height:1.65;margin-bottom:32px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.hero-tag{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  padding:7px 14px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);
+  border-radius:2px;
+}
+.hero-tag.primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.hero-aside{
+  background:rgba(255,255,255,.04);border-left:1px solid rgba(255,255,255,.08);
+  padding:50px 40px;display:flex;flex-direction:column;gap:16px;justify-content:center;
+}
+.hero-stat{padding:16px 18px;border:1px solid rgba(184,147,90,.25);background:rgba(184,147,90,.05)}
+.hero-stat-n{font-family:var(--serif);font-size:28px;color:var(--gold-light);line-height:1;margin-bottom:4px}
+.hero-stat-l{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:500}
+
+/* ── JOB STRIP ───────────────────────────────────── */
+.job-strip{
+  background:var(--navy-mid);
+  padding:32px 5vw;
+  border-bottom:3px solid var(--gold);
+}
+.job-strip-inner{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.08)}
+.job-panel{background:var(--navy-mid);padding:22px 24px}
+.job-panel-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.job-panel h3{font-family:var(--serif);font-size:18px;color:var(--white);font-weight:400;line-height:1.2;margin-bottom:8px}
+.job-panel p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6}
+.job-panel-img{padding:0}
+.job-panel-img img{width:100%;height:auto;display:block}
+
+/* ── SECTIONS ────────────────────────────────────── */
+.section{padding:72px 5vw;border-bottom:1px solid var(--line)}
+.section-header{margin-bottom:40px}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:8px}
+.section-header h2{font-family:var(--serif);font-size:36px;font-weight:400;letter-spacing:-.02em;color:var(--navy);line-height:1.1}
+.section-header p{margin-top:12px;font-size:15px;color:var(--muted);max-width:680px;line-height:1.65}
+
+/* ── SKILLS GRID ─────────────────────────────────── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill-card{background:var(--white);padding:24px 22px}
+.skill-card:hover{background:var(--off)}
+.skill-num{font-family:var(--serif);font-size:32px;color:var(--mid);font-weight:400;line-height:1;margin-bottom:12px}
+.skill-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.skill-body{font-size:13px;color:var(--muted);line-height:1.6}
+.skill-tag{display:inline-block;margin-top:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--gold);padding:3px 8px;background:rgba(184,147,90,.08);border:1px solid rgba(184,147,90,.2)}
+.skill-capstone{font-size:12px;color:var(--navy);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid var(--mid)}
+
+/* ── EXPERIENCE ──────────────────────────────────── */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:32px}
+.exp-card{background:var(--white);padding:22px 24px;position:relative}
+.exp-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.exp-company{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.exp-date{font-size:10px;color:var(--muted);letter-spacing:.06em;text-align:right;line-height:1.4}
+.exp-role{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.exp-body{font-size:13px;color:#404854;line-height:1.6}
+.exp-metric{display:inline-flex;align-items:center;gap:5px;margin-top:8px;margin-right:8px;padding:4px 10px;background:rgba(26,43,74,.06);font-size:11px;font-weight:600;color:var(--navy);border-radius:2px}
+.exp-metric::before{content:'↑';color:var(--gold)}
+.exp-link{font-size:11px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-top:10px;display:block}
+.exp-capstone-note{background:rgba(184,147,90,.07);border-left:3px solid var(--gold);padding:8px 12px;margin-top:10px;font-size:12px;color:var(--navy);line-height:1.5}
+
+/* ── SCREENSHOT COMPONENT ────────────────────────── */
+.ss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.ss-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.ss-wrap{border:1px solid var(--line);background:var(--white);overflow:hidden;border-radius:var(--r)}
+.ss-bar{background:#F0EDE8;padding:6px 10px;display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line)}
+.ss-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ss-url{font-size:9px;color:var(--muted);margin-left:4px;font-family:monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.ss-wrap img{width:100%;height:auto;display:block}
+.ss-cap{padding:8px 10px;border-top:1px solid var(--line);background:var(--off)}
+.ss-cap strong{display:block;font-size:11px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.ss-cap span{font-size:10px;color:var(--muted);line-height:1.4;display:block}
+
+/* ── CERT GRID ───────────────────────────────────── */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.cert-card{background:var(--white);border:1px solid var(--line);overflow:hidden;border-radius:var(--r)}
+.cert-card img{width:100%;height:auto;min-height:120px;display:block}
+.cert-info{padding:10px 12px}
+.cert-info strong{font-size:11px;font-weight:700;color:var(--navy);display:block;margin-bottom:3px}
+.cert-info span{font-size:10px;color:var(--muted);line-height:1.35;display:block}
+
+/* ── PROJECT SECTION ─────────────────────────────── */
+.project-split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.project-context{background:var(--navy);color:var(--white);padding:28px}
+.project-context h3{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--white);margin-bottom:12px}
+.project-context p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.65}
+.project-quote{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06)}
+.project-quote p{font-size:14px;color:var(--gold-light);font-style:italic;font-family:var(--serif)}
+.project-table-wrap{margin-top:24px}
+.proj-table{width:100%;border-collapse:collapse;font-size:13px}
+.proj-table thead tr{background:var(--navy)}
+.proj-table thead th{padding:10px 14px;text-align:left;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:600}
+.proj-table tbody tr{border-bottom:1px solid var(--line)}
+.proj-table tbody tr:nth-child(even){background:rgba(255,255,255,.5)}
+.proj-table tbody td{padding:11px 14px;vertical-align:top;font-size:13px;color:#404854;line-height:1.5}
+.proj-table tbody td:first-child{font-weight:700;color:var(--navy)}
+.sdg-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(26,43,74,.07);border:1px solid var(--line);margin-bottom:16px}
+.sdg-badge span{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.06em}
+.learning-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.learning-item{background:var(--white);padding:16px 18px}
+.learning-item .li-n{font-family:var(--serif);font-size:22px;color:var(--gold);margin-bottom:6px}
+.learning-item .li-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--navy);margin-bottom:6px}
+.learning-item .li-body{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── REFLECTIONS ─────────────────────────────────── */
+.reflect-tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:32px}
+.rtab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:12px 20px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;background:none;border-top:none;border-left:none;border-right:none}
+.rtab.active{color:var(--navy);border-bottom-color:var(--gold)}
+.rpanel{display:none}.rpanel.active{display:block}
+
+.fb-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+.fb-table thead tr{background:var(--navy)}
+.fb-table thead th{padding:10px 14px;text-align:left;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:600}
+.fb-table tbody tr{border-bottom:1px solid var(--line)}
+.fb-table tbody tr:nth-child(even){background:rgba(255,255,255,.45)}
+.fb-table tbody td{padding:11px 14px;vertical-align:top;font-size:13px;color:#404854;line-height:1.5}
+.fb-table tbody td:first-child{font-weight:700;color:var(--navy);font-size:12px;max-width:160px}
+.fb-table tbody td:nth-child(2){font-style:italic;color:var(--navy)}
+
+.ipo{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.ipo-cell{background:var(--navy);padding:18px 20px}
+.ipo-cell h4{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.ipo-cell p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.5}
+
+.guest-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.guest-item{display:grid;grid-template-columns:180px 1fr;gap:0;border:1px solid var(--line);background:var(--white)}
+.guest-role-col{background:var(--navy);padding:14px 16px;display:flex;align-items:center}
+.guest-role-col span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;line-height:1.4}
+.guest-text-col{padding:14px 18px;font-size:13px;color:#404854;line-height:1.6}
+
+.tag{display:inline-block;background:var(--navy);color:var(--white);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:4px 10px;margin-bottom:10px}
+.qblock{padding:16px 20px;border-left:4px solid var(--gold);background:rgba(184,147,90,.07);margin:16px 0;font-size:14px;color:var(--navy);line-height:1.65;font-family:var(--serif)}
+.insight-box{background:var(--navy);padding:24px 28px;margin-top:20px}
+.insight-box p{font-size:14px;color:rgba(255,255,255,.8);line-height:1.7}
+.insight-box strong{color:var(--gold-light)}
+.divider{height:1px;background:var(--line);margin:24px 0}
+.body-text{font-size:14px;color:#404854;line-height:1.7;margin:10px 0}
+
+/* ── GOALS SECTION ───────────────────────────────── */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.plan-card{background:var(--white);padding:24px 22px;position:relative}
+.plan-card::before{content:attr(data-phase);font-family:var(--serif);font-size:64px;color:var(--mid);position:absolute;top:12px;right:16px;line-height:1}
+.plan-num{font-family:var(--serif);font-size:14px;color:var(--gold);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+.plan-title{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.plan-body{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.plan-source{font-size:11px;color:var(--muted);margin-bottom:6px}
+.plan-source span{color:var(--navy);font-weight:600}
+.plan-measure{background:rgba(74,140,92,.08);border-left:3px solid #4a8c5c;padding:8px 12px;font-size:12px;color:#2a5c3a;line-height:1.5}
+.plan-measure strong{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#4a8c5c;margin-bottom:2px}
+
+/* ── CLOSER ──────────────────────────────────────── */
+.closer{background:var(--navy);padding:48px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.closer h2{font-family:var(--serif);font-size:32px;color:var(--white);font-weight:400;margin-bottom:14px}
+.closer p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7}
+.closer-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.closer-tag{padding:8px 16px;border:1px solid rgba(184,147,90,.4);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);font-weight:600}
+.ref-bar{background:#F0EDE8;padding:20px 5vw;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line)}
+.ref-bar a{color:var(--navy)}
+footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;padding:20px 5vw;font-size:11px;letter-spacing:.06em}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}.hero-aside{display:none}
+  .job-strip-inner{grid-template-columns:1fr 1fr}
+  .skills-grid,.exp-grid,.project-split,.plan-grid,.ipo,.learning-strip{grid-template-columns:1fr}
+  .ss-grid,.cert-grid{grid-template-columns:repeat(2,1fr)}
+  .ss-grid-2{grid-template-columns:1fr}
+  .guest-item{grid-template-columns:1fr}
+  .closer{grid-template-columns:1fr}
+  h1{font-size:40px!important}
+  .section-header h2{font-size:28px}
+  .nav-links a{padding:0 8px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-logo">Md Mahdi Mahbub Rauf<span>MQBS3010 · Finance · Deloitte M&amp;A</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Capstone</a>
+    <a href="#reflections">Reflections</a>
+    <a href="#goals">Goals</a>
+    <a href="#evidence">Evidence</a>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">MQBS3010 Employability Portfolio</div>
+    <h1>Built on evidence.<br><em>Shaped by feedback.</em></h1>
+    <p class="hero-sub">This portfolio showcases the skills and achievements developed through MQBS3010 Capstone, using the Hillview Sustainable Transformation Hub as primary evidence. Deloitte M&amp;A Valuations is my career lens — but the subject is my growth inside the unit.</p>
+    <div class="hero-tags">
+      <span class="hero-tag primary">Capstone-first</span>
+      <span class="hero-tag">Feedback-led growth</span>
+      <span class="hero-tag">SDG 12 applied</span>
+      <span class="hero-tag">Deloitte career lens</span>
+    </div>
+  </div>
+  <div class="hero-aside">
+    <div class="hero-stat"><div class="hero-stat-n">SDG 12</div><div class="hero-stat-l">Responsible Consumption &amp; Production</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">5</div><div class="hero-stat-l">Industry guest insights applied to Capstone</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">30/60/90</div><div class="hero-stat-l">WEF-benchmarked development plan</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">Analyst</div><div class="hero-stat-l">Target — Deloitte M&amp;A Valuations, Sydney</div></div>
+  </div>
+</div>
+
+<!-- ── JOB STRIP ─────────────────────────────── -->
+<div class="job-strip">
+  <div class="job-strip-inner">
+    <div class="job-panel">
+      <div class="job-panel-label">Target Role</div>
+      <h3>Deloitte M&amp;A Valuations — Consultant / Senior Consultant</h3>
+      <p>Full-time · Sydney, NSW · Job Req: 40552 · Over 100 applications. I selected this role because every capability it requires — valuation modelling, industry research, scenario analysis, written conclusions, client relationships — was directly tested and developed through the HSTH Capstone project.</p>
+    </div>
+    <div class="job-panel job-panel-img"><img src="img-100140.jpg" alt="Deloitte job listing"></div>
+    <div class="job-panel job-panel-img"><img src="img-598780.jpg" alt="Job description"></div>
+    <div class="job-panel job-panel-img"><img src="img-643756.jpg" alt="Candidate requirements"></div>
+  </div>
+</div>
+
+<!-- ── 01 ABOUT ───────────────────────────────── -->
+<section class="section" id="about">
+  <div class="section-header">
+    <div class="eyebrow">01 / About</div>
+    <h2>Finance, valuation and client advisory.</h2>
+    <p>I am Md Mahdi Mahbub Rauf — a Bachelor of Commerce student majoring in Finance at Macquarie Business School, currently working as a Banking Consultant at HSBC Australia. MQBS3010 taught me that employability is not about listing skills. It is about showing evidence of growth: how you respond to feedback, how you work under pressure across disciplines, and how you regulate your own development.</p>
+  </div>
+  <div class="ss-grid-2">
+    <div class="ss-wrap">
+      <div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">linkedin.com/in/mahdimrauf</span></div>
+      <img src="img-122572.jpg" alt="LinkedIn Profile">
+      <div class="ss-cap"><strong>Md Mahdi Mahbub Rauf — Banking Consultant at HSBC</strong><span>Wentworth Point, NSW · 272 connections · Open to work (Sydney, On-site / Hybrid) · HSBC · Macquarie Business School</span></div>
+    </div>
+    <div class="ss-wrap">
+      <div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">LinkedIn — About</span></div>
+      <img src="img-85644.jpg" alt="LinkedIn About">
+      <div class="ss-cap"><strong>LinkedIn About section</strong><span>Finance-oriented professional encompassing banking, client advisory, retail leadership and financial analysis. Top skills: Financial Analysis · Leadership · Strategic Planning · Data Analysis · Analytical Skills.</span></div>
+    </div>
+  </div>
+  <p style="margin-top:16px;font-size:12px;color:var(--muted)">GPA 5.5/7 · Top 0.01% ACCG2000 &amp; COMP1750 · Top 1% MGMT1002 &amp; Marketing &amp; Value Creation · 272 LinkedIn connections · linkedin.com/in/mahdimrauf</p>
+</section>
+
+<!-- ── 02 SKILLS ───────────────────────────────── -->
+<section class="section" id="skills">
+  <div class="section-header">
+    <div class="eyebrow">02 / Skills</div>
+    <h2>Six capabilities developed through MQBS3010.</h2>
+    <p>Every skill below was built and tested through the Capstone project. Each connects to a specific World Economic Forum Core Skill for 2030 and to a requirement in the Deloitte M&amp;A Valuations role. External evidence supports these claims — it does not replace them.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-num">01</div>
+      <div class="skill-title">Financial Modelling &amp; Valuation</div>
+      <div class="skill-body">Built revenue assumptions, cost derivation, break-even thresholds, sensitivity analysis, wind-down triggers and expansion gates for the HSTH project. Every figure was required to be independently traceable — not just presented, but verifiable by someone who had not built the model.</div>
+      <div class="skill-capstone">Capstone evidence: HSTH finance chapter — 5-year commercial model with staged decision gates. Deloitte requirement: bespoke financial models, scenario and sensitivity analysis.</div>
+      <span class="skill-tag">WEF: Analytical Thinking</span>
+    </div>
+    <div class="skill-card">
+      <div class="skill-num">02</div>
+      <div class="skill-title">Teamwork &amp; Systems Thinking</div>
+      <div class="skill-body">Worked across Marketing, Management and Waste Management to develop an interdisciplinary recommendation. Learned that each discipline protects different assumptions — and that the best outcomes emerge when those assumptions are surfaced and tested against each other, not defended in isolation.</div>
+      <div class="skill-capstone">Capstone evidence: audit-conversion conflict resolved through shared assumption-testing. Deloitte requirement: working in diverse teams within an inclusive culture.</div>
+      <span class="skill-tag">WEF: Empathy &amp; Active Learning</span>
+    </div>
+    <div class="skill-card">
+      <div class="skill-num">03</div>
+      <div class="skill-title">Feedback Discipline &amp; Self-Regulation</div>
+      <div class="skill-body">Five distinct rounds of feedback — covering financial rigour, teamwork evidence, SDG positioning and portfolio structure — each challenged an assumption I had not realised I was making. Developed the habit of treating feedback as a testing mechanism, not a correction to defend against.</div>
+      <div class="skill-capstone">Capstone evidence: documented feedback-response cycle across five sources. Deloitte requirement: professional judgement and client-ready communication standards.</div>
+      <span class="skill-tag">WEF: Motivation &amp; Self-Awareness</span>
+    </div>
+    <div class="skill-card">
+      <div class="skill-num">04</div>
+      <div class="skill-title">SDG Application &amp; Sustainability Analysis</div>
+      <div class="skill-body">Applied UN SDG 12 through a commercially disciplined lens: testing whether a sustainability consultancy could survive without overclaiming demand, savings or environmental impact. Learned that responsible SDG analysis requires restraint — stating what the evidence supports, not what the mission aspires to.</div>
+      <div class="skill-capstone">Capstone evidence: SDG 12 financial controls, wind-down thresholds and evidence-gated expansion. Rubric: applying knowledge to address a UN SDG.</div>
+      <span class="skill-tag">WEF: Curiosity &amp; Lifelong Learning</span>
+    </div>
+    <div class="skill-card">
+      <div class="skill-num">05</div>
+      <div class="skill-title">Written Communication &amp; Analysis</div>
+      <div class="skill-body">Explaining finance logic to Marketing and Waste Management team members required communication that was not just clear — it had to be traceable. Any team member needed to be able to follow the reasoning from assumption to conclusion without asking for clarification. This is the same standard professional valuation advisory requires.</div>
+      <div class="skill-capstone">Capstone evidence: finance chapter revised until independently readable. Deloitte requirement: clearly articulated, insightful conclusions in written and verbal form.</div>
+      <span class="skill-tag">WEF: Leadership &amp; Social Influence</span>
+    </div>
+    <div class="skill-card">
+      <div class="skill-num">06</div>
+      <div class="skill-title">Unconventional Problem-Solving</div>
+      <div class="skill-body">The HSTH project required holding two tensions simultaneously: advancing a sustainability goal and maintaining commercial discipline. The solution was not to choose between them but to make commercial viability the mechanism through which sustainability impact became credible. That is unconventional thinking applied to a real constraint.</div>
+      <div class="skill-capstone">Capstone evidence: commercial model designed to protect SDG mission through financial controls, not despite them. Deloitte requirement: thinking unconventionally to develop solutions to commercial problems.</div>
+      <span class="skill-tag">WEF: Creative Thinking</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 EXPERIENCE ───────────────────────────── -->
+<section class="section" id="experience">
+  <div class="section-header">
+    <div class="eyebrow">03 / Experience</div>
+    <h2>Professional evidence — supporting the Capstone foundation.</h2>
+    <p>External roles are presented here as alignment evidence only. Each connects to a specific capability developed or reinforced through the Capstone. The primary evidence for all rubric criteria is the MQBS3010 project.</p>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <div>
+          <div class="exp-company">HSBC Australia</div>
+          <div class="exp-role">Banking Consultant</div>
+        </div>
+        <div class="exp-date">Apr 2026 – Present<br>Sydney · Full-time</div>
+      </div>
+      <div class="exp-body">Provides personalised banking support through needs-based client conversations, compliance management and digital banking advisory. Manages customer enquiries, account services and financial product guidance in a professional branch environment. Maintains compliance and privacy standards while building client relationships through active listening and high-quality service.</div>
+      <div class="exp-metric">Client advisory · needs-based conversations</div>
+      <div class="exp-metric">Compliance &amp; risk management</div>
+      <div class="exp-capstone-note"><strong>Capstone connection:</strong> HSBC taught me to simplify financial information for clients — Capstone taught me that simplification without traceability creates risk. The combination defines what client-ready professional communication actually requires.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <div>
+          <div class="exp-company">Nike</div>
+          <div class="exp-role">Athlete (Contract)</div>
+        </div>
+        <div class="exp-date">Feb 2025 – Present<br>Sydney · On-site</div>
+      </div>
+      <div class="exp-body">Led daily store operations in a high-volume retail environment. Coached and motivated team members to exceed KPIs and deliver premium customer experiences. Supported merchandising, inventory control and operational excellence. Recognised as Employee of the Month for outstanding sales performance and leadership.</div>
+      <div class="exp-metric">30% sales increase</div>
+      <div class="exp-metric">60% team KPI improvement</div>
+      <div class="exp-capstone-note"><strong>Capstone connection:</strong> High-volume team leadership under commercial pressure directly developed the KPI discipline and performance accountability that Deloitte describes as proactive project management under deadlines.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <div>
+          <div class="exp-company">JD Sports Australia &amp; New Zealand</div>
+          <div class="exp-role">Flagship Sales Assistant</div>
+        </div>
+        <div class="exp-date">Aug 2023 – Feb 2025<br>Sydney · On-site</div>
+      </div>
+      <div class="exp-body">Delivered exceptional customer service and consistently achieved sales targets. Promoted product knowledge and upselling strategies. Developed client relationship management and target-driven performance habits in a competitive retail environment. Awarded Employee of the Month for outstanding performance and customer engagement.</div>
+      <div class="exp-metric">25% revenue increase</div>
+      <div class="exp-metric">30% avg transaction value</div>
+      <div class="exp-capstone-note"><strong>Capstone connection:</strong> Client-facing commercial experience developed the relationship management and communication confidence that Deloitte identifies as core to maintaining key relationships across its client base.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <div>
+          <div class="exp-company">JPMorgan Chase &amp; Co.</div>
+          <div class="exp-role">Investment Banking Analyst Internship</div>
+        </div>
+        <div class="exp-date">May 2023 · Remote<br>Australia</div>
+      </div>
+      <div class="exp-body">Completed investment banking simulation covering M&amp;A target identification, target information and auction process, financial statement analysis, DCF modelling and investment recommendation preparation. Developed foundational transaction awareness and valuation discipline that directly supports the Deloitte requirement for bespoke financial model development.</div>
+      <div class="exp-metric">70% financial reporting efficiency</div>
+      <div class="exp-metric">95% valuation accuracy</div>
+      <div class="exp-capstone-note"><strong>Capstone connection:</strong> The JPMorgan simulation introduced the logic of making financial recommendations under uncertainty. The Capstone deepened that — requiring not just a recommendation but a defensible, independently verifiable financial model.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-card-header">
+        <div>
+          <div class="exp-company">Far More</div>
+          <div class="exp-role">Financial &amp; Market Analyst Intern</div>
+        </div>
+        <div class="exp-date">Mar – Apr 2023<br>Australia · Hybrid</div>
+      </div>
+      <div class="exp-body">Conducted comprehensive market analysis and financial performance reviews. Assisted in inventory performance assessments and contributed to marketing strategy evaluations and financial accounting insights. Developed early-stage research and analytical skills in a fast-paced commercial environment.</div>
+      <div class="exp-metric">30% inventory turnover improvement</div>
+      <div class="exp-metric">20% marketing ROI increase</div>
+      <div class="exp-capstone-note"><strong>Capstone connection:</strong> Market analysis and financial performance review experience built the research and benchmarking foundation that Deloitte describes as in-depth business, economic and industry research.</div>
+    </div>
+
+    <div class="exp-card" style="background:var(--off)">
+      <div class="exp-company" style="margin-bottom:10px">Education &amp; Academic Achievement</div>
+      <div class="exp-role">Macquarie Business School</div>
+      <div class="exp-body" style="margin-top:8px">Bachelor of Commerce, majoring in Finance · Jan 2023 – Jun 2026 · GPA 5.5/7</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--navy);line-height:1.7">
+        ↑ Top 0.01% — ACCG2000 Accounting &amp; Governance<br>
+        ↑ Top 0.01% — COMP1750 Introduction to Business Information Systems<br>
+        ↑ Top 1% — MGMT1002 Managing for Impact<br>
+        ↑ Top 1% — Marketing &amp; Value Creation
+      </div>
+      <div class="exp-role" style="margin-top:14px">DRMC — Dhaka Residential Model College</div>
+      <div class="exp-body" style="margin-top:6px">Science · Jun 2019 – Dec 2021 · Grade 5.00/5.00 · ATAR 98.65% · Class Captain · Captain of ICT</div>
+    </div>
+  </div>
+
+  <div class="ss-grid" style="margin-top:28px">
+    <div class="ss-wrap">
+      <div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">LinkedIn — Experience</span></div>
+      <img src="img-123276.jpg" alt="LinkedIn Experience">
+      <div class="ss-cap"><strong>HSBC, Nike, JD Sports, JPMorgan</strong><span>Current HSBC Banking Consultant Apr 2026 – Present. Nike 30% sales. JD Sports 25% revenue.</span></div>
+    </div>
+    <div class="ss-wrap">
+      <div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">LinkedIn — Experience &amp; Education</span></div>
+      <img src="img-151056.jpg" alt="LinkedIn Experience 2">
+      <div class="ss-cap"><strong>JPMorgan, Far More, Macquarie BCom, DRMC</strong><span>GPA 5.5/7 · Top 0.01% ACCG2000 · DRMC ATAR 98.65%</span></div>
+    </div>
+    <div class="ss-wrap">
+      <div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">LinkedIn — Volunteering &amp; Leadership</span></div>
+      <img src="img-144284.jpg" alt="LinkedIn Volunteering">
+      <div class="ss-cap"><strong>DRMC MUN Trustee · MUBSA General Secretary · Applied Finance SA</strong><span>3+ years governance, leadership and finance community engagement.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 PROJECTS / CAPSTONE ─────────────────── -->
+<section class="section" id="projects">
+  <div class="section-header">
+    <div class="eyebrow">04 / Capstone Project</div>
+    <h2>HSTH — Hillview Sustainable Transformation Hub.</h2>
+    <p>The MQBS3010 Capstone project: a proposed sustainability consultancy and circular-resource model for the Hillview Estate, aligned with UN SDG 12: Responsible Consumption and Production. The project required each team member to apply their major — my role was the finance chapter.</p>
+  </div>
+
+  <div class="project-split">
+    <div>
+      <div class="sdg-badge"><span>UN SDG 12 — Responsible Consumption and Production</span></div>
+      <div class="project-context">
+        <h3>The finance question at the centre of the project.</h3>
+        <p>The team's vision was a sustainability consultancy that helped organisations improve resource efficiency and reduce waste. My role was not to assess whether sustainability matters — it was to test whether this specific model could sustain itself commercially without overclaiming demand, savings or environmental impact before the evidence existed to support those claims.</p>
+        <p style="margin-top:12px;font-size:13px;color:rgba(255,255,255,.55)">This is precisely what Deloitte's valuations work requires: helping clients make informed decisions with confidence — not with impressive-sounding projections.</p>
+        <div class="project-quote"><p>"The question of value is at the heart of corporate and investment decision-making." — Deloitte M&amp;A Valuations role description. The Capstone asked the same question about a sustainability idea.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="project-table-wrap">
+        <table class="proj-table">
+          <thead><tr><th>Finance question</th><th>What it tested</th><th>What I learned</th></tr></thead>
+          <tbody>
+            <tr><td>What can HSTH realistically charge for?</td><td>Whether the sustainability idea was a testable business model or an aspiration.</td><td>Revenue must be derived from evidence. Every line requires a rationale, not just a number.</td></tr>
+            <tr><td>How many paid clients before expansion?</td><td>The line between ambition and financially justified growth.</td><td>10+ paid clients and 100+ course participants required before scaling. Below 8 clients: wind-down trigger.</td></tr>
+            <tr><td>What if demand is lower than expected?</td><td>Whether the model could survive its own downside scenario.</td><td>Downside thinking is not pessimism — it is the mechanism that makes a financial position credible.</td></tr>
+            <tr><td>How to support SDG 12 without overclaiming?</td><td>The gap between sustainability intention and sustainability evidence.</td><td>Impact claims require client data. Without waste-reduction evidence, stating impact is misleading — not ambitious.</td></tr>
+            <tr><td>When should the project stop vs. scale?</td><td>Whether the team had the discipline to recommend restraint as a commercial position.</td><td>Finance can protect the mission by slowing down growth until evidence exists. Patience is a financial argument.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="learning-strip" style="margin-top:28px">
+    <div class="learning-item">
+      <div class="li-n">SDG 12</div>
+      <div class="li-label">Sustainability analysis applied</div>
+      <div class="li-body">Responsible Consumption and Production was not treated as a backdrop — it was embedded in every financial decision. The wind-down and expansion gates were designed to ensure the project only scaled when client-level evidence of resource efficiency existed.</div>
+    </div>
+    <div class="learning-item">
+      <div class="li-n">5-yr</div>
+      <div class="li-label">Commercial model horizon</div>
+      <div class="li-body">The finance chapter modelled a 5-year staged rollout: audit-based entry, evidence-gated expansion, break-even before scaling to education delivery. Each stage unlocked only when the previous one produced verifiable demand and margin data.</div>
+    </div>
+    <div class="learning-item">
+      <div class="li-n">4</div>
+      <div class="li-label">Disciplines in the team</div>
+      <div class="li-body">Finance, Marketing, Management and Waste Management each brought distinct analytical lenses. The Capstone required these to be integrated — not just appended — into a single coherent recommendation. Systems thinking in practice.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 05 REFLECTIONS ─────────────────────────── -->
+<section class="section" id="reflections">
+  <div class="section-header">
+    <div class="eyebrow">05 / Reflections</div>
+    <h2>How Capstone changed how I think and work.</h2>
+    <p>The four panels below address the rubric criteria directly: self-reflection, self-evaluation, teamwork and growth mindset. Each is grounded in a specific Capstone experience — not a general statement about learning, but an account of what changed and why.</p>
+  </div>
+
+  <div class="reflect-tabs">
+    <button class="rtab active" onclick="showTab(this,'r-reflect')">Self-Reflection</button>
+    <button class="rtab" onclick="showTab(this,'r-eval')">Self-Evaluation</button>
+    <button class="rtab" onclick="showTab(this,'r-team')">Teamwork</button>
+    <button class="rtab" onclick="showTab(this,'r-growth')">Growth Mindset</button>
+  </div>
+
+  <!-- SELF REFLECTION -->
+  <div id="r-reflect" class="rpanel active">
+    <div class="tag">Self-Reflection</div>
+    <h3 style="font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:400;margin-bottom:14px">The turning point: from convincing to verifiable.</h3>
+    <p class="body-text">Before Capstone, I built financial models to sound commercially convincing. The HSTH project exposed the gap between those two things. When draft-review feedback challenged whether my financial projections could be independently verified, I tried to explain the revenue assumptions I had written — and could not. The numbers existed, but the reasoning behind them did not. I had mistaken confidence for derivation.</p>
+    <p class="body-text">That was the shift: from writing work that sounds right to building work that holds up when someone else tests it. I also noticed that my first instinct was to defend the model rather than improve it. I had written it, I had invested in it, and I wanted to protect it before it was ready to be tested. Recognising that defensiveness as a professional liability — not just a personal habit — was the most useful thing the Capstone taught me.</p>
+    <p class="body-text">The same instinct showed up in teamwork. When Marketing challenged my audit-conversion figures, I initially wanted to resolve the tension by making a stronger financial argument. The better response — which I learned through the process, not before it — was to slow down, hear the logic from Marketing's perspective, and let the disagreement surface assumptions that neither side had made explicit. Applying knowledge to SDG 12 required the same discipline: the responsible position was not the most impressive one, but it was the only defensible one.</p>
+    <div class="qblock">"Before Capstone, I asked: does this sound convincing? After Capstone, I asked: can another person verify this logic, challenge the assumptions, and still understand the recommendation?"</div>
+    <p class="body-text" style="font-size:13px;color:var(--muted)">I now apply this standard before sharing any work. If I cannot trace a number, explain the assumption, and show the risk if it is wrong — the work is not finished.</p>
+  </div>
+
+  <!-- SELF EVALUATION -->
+  <div id="r-eval" class="rpanel">
+    <div class="tag">Self-Evaluation</div>
+    <h3 style="font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:400;margin-bottom:14px">How constructive criticism built the work.</h3>
+    <p class="body-text">Each piece of feedback challenged an assumption I had not realised I was making. The pattern was consistent: I believed something was clear or sufficient, feedback showed it was not, and the process of responding broadened both the work and my understanding of what professional financial output actually requires.</p>
+    <table class="fb-table">
+      <thead><tr><th>Feedback source</th><th>What was said</th><th>What changed in my thinking</th></tr></thead>
+      <tbody>
+        <tr><td>Draft-review — finance rubric</td><td>"The financial figures need visible support."</td><td>I had assumed clear writing substituted for traceable logic. Rebuilt around derived revenue assumptions, explicit cost structure, sensitivity testing and staged decision gates — making reasoning visible, not just conclusions.</td></tr>
+        <tr><td>Team discussion — Marketing &amp; Waste Management</td><td>"Audit conversion is being treated as too easy."</td><td>I was treating demand as given. This challenged me to separate ambition from evidence: below 8 clients = cash protection; above 10 with data = cautious growth. The threshold became a tool, not a guess. Teamwork diversified my view and strengthened the position.</td></tr>
+        <tr><td>Rubric alignment review</td><td>"The teamwork element is too implicit."</td><td>I had treated collaboration as background context. Reframing it through input-process-output logic showed how the team's disagreement actually produced a more rigorous recommendation — demonstrating that cross-disciplinary work produces better analysis than working alone.</td></tr>
+        <tr><td>Week 10 — SDG scope review</td><td>"Do not overclaim sustainability impact."</td><td>I wanted the sustainability story to be as strong as possible. This feedback taught me that responsible SDG analysis requires restraint: without client waste-reduction data, claiming measurable impact was not a position I could defend. Linked SDG 12 to financial controls and verifiable outcomes instead.</td></tr>
+        <tr><td>Unit Convenor clarification</td><td>"Showcase MQBS3010 skills aligned to job requirements; outside evidence can support."</td><td>Confirmed the right structure: Capstone as primary evidence, external experience as alignment context. Kept the portfolio grounded in demonstrable unit learning rather than a generic job application.</td></tr>
+      </tbody>
+    </table>
+    <div class="qblock" style="margin-top:18px">The feedback loop closed when a peer read the revised chapter and independently identified the break-even thresholds, the wind-down trigger and the expansion gates — without me explaining the model. The work had moved from private reasoning to inspectable evidence.</div>
+    <p class="body-text" style="margin-top:12px;font-size:13px"><strong>Key learning:</strong> Feedback is not a correction to defend against. It is the mechanism that closes the gap between what you intend to show and what another person can actually see. Welcoming that gap — actively seeking it rather than waiting for it — is what separates professional development from performance.</p>
+  </div>
+
+  <!-- TEAMWORK -->
+  <div id="r-team" class="rpanel">
+    <div class="tag">Working in Teams</div>
+    <h3 style="font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:400;margin-bottom:14px">How diverse perspectives strengthened the analysis.</h3>
+    <p class="body-text">The most significant team moment was a disagreement about audit conversion. Marketing argued that low-risk audits were an accessible market entry point — commercially sensible from an acquisition perspective. My finance analysis showed that fewer than 10 paid consulting clients would not cover operating costs, making "easy entry" a financially risky framing without a commercial threshold attached.</p>
+    <p class="body-text">Rather than one position overriding the other, the conflict forced us to test both. Marketing's logic identified the pathway; finance logic set the threshold for when that pathway could scale. The output — audits as evidence-gated pilots before expansion — was stronger than either discipline would have produced independently. The disagreement was not a problem to manage. It was the mechanism that produced a more rigorous, more defensible position.</p>
+    <div class="ipo">
+      <div class="ipo-cell"><h4>Inputs</h4><p>Marketing brought acquisition logic and customer framing. Management brought the business model structure. Waste Management brought service scope and client need evidence. Finance brought cost limits, break-even thresholds and downside constraints.</p></div>
+      <div class="ipo-cell"><h4>Process</h4><p>Each discipline's assumptions were surfaced and tested against the others. The finance model became a shared decision tool — not a Finance deliverable imposed on the team — when Marketing and Waste Management could see the thresholds and reason from them.</p></div>
+      <div class="ipo-cell"><h4>Output</h4><p>Audits retained as market entry — treated as evidence-gated pilots. No move to complex redesign or scaled delivery until client demand, margin and impact data existed. The recommendation protected both commercial viability and SDG integrity.</p></div>
+    </div>
+    <p class="body-text">On SDG 12, the same discipline applied. The team wanted to demonstrate strong sustainability impact — but without client waste-reduction data, those claims were unsupported. Working through that tension produced a more honest and commercially defensible sustainability position: advancing SDG 12 required showing the model could sustain itself while enabling client-level improvement, not claiming environmental outcomes before they existed.</p>
+    <p class="body-text" style="color:var(--muted);font-size:13px;margin-top:10px"><strong>What I would do differently:</strong> bring the financial thresholds into the team conversation earlier. Other disciplines would have designed around the constraints rather than responding to them after the model was built. The conflict was productive, but it was delayed — and earlier alignment would have saved revision time while still producing the same rigorous output.</p>
+  </div>
+
+  <!-- GROWTH MINDSET -->
+  <div id="r-growth" class="rpanel">
+    <div class="tag">Growth Mindset</div>
+    <h3 style="font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:400;margin-bottom:14px">Applying knowledge from diverse sources to strengthen the work.</h3>
+    <p class="body-text">Each industry guest insight was applied directly to a specific decision or challenge inside the Capstone project. The learning was not passive — it changed how I approached problems in the model, in the team and in my approach to SDG 12 analysis.</p>
+    <div class="guest-list">
+      <div class="guest-item"><div class="guest-role-col"><span>Consultant at Deloitte</span></div><div class="guest-text-col">Reinforced that feasibility testing is a professional habit, not an assessment requirement. Applied: I treated the HSTH finance chapter as a model to be challenged by others, not a case to be made by me. Carried into the 30/60/90 plan — each phase requires an external reviewer because the skill I need is not just modelling, it is building models clear enough for another professional to test.</div></div>
+      <div class="guest-item"><div class="guest-role-col"><span>Account Executive at Salesforce</span></div><div class="guest-text-col">Showed that technology only creates value when it improves a measurable outcome. Applied: removed CRM from HSTH as a default feature; treated it as a cost that had to justify itself through conversion, retention or delivery quality. This reinforced the SDG 12 principle — sustainability tools must produce measurable client outcomes, not just sustainable intentions.</div></div>
+      <div class="guest-item"><div class="guest-role-col"><span>Head of Mobile Network Deployment at Nokia</span></div><div class="guest-text-col">Showed that technology adoption requires a shared roadmap and staged governance. Applied: platform and CRM spending in HSTH was restructured as a staged investment — each phase unlocked only after the previous one produced evidence. This thinking directly supported the wind-down and expansion gate logic in the finance model.</div></div>
+      <div class="guest-item"><div class="guest-role-col"><span>Senior Business Partner at Accenture</span></div><div class="guest-text-col">Reframed ambiguity as a normal feature of consulting work, not a sign of inadequate analysis. Applied: instead of removing uncertainty from the HSTH model to make it look more certain, I made uncertainty visible through sensitivity ranges and downside scenarios. This is also what responsible SDG analysis requires — acknowledging what is not yet known rather than overstating what is.</div></div>
+      <div class="guest-item"><div class="guest-role-col"><span>People Partner at Canva</span></div><div class="guest-text-col">Introduced psychological safety as the foundation of productive disagreement. Applied: in the audit-conversion conflict, I stopped treating tension as a problem to resolve and started treating it as an opportunity to surface assumptions each discipline was protecting. The final recommendation was better because the disagreement was worked through rather than avoided.</div></div>
+    </div>
+    <div class="insight-box">
+      <p><strong>Synthesis:</strong> The Canva insight on psychological safety and the Accenture insight on ambiguity combined to change how I understood team conflict. I stopped seeing disagreement as dysfunction and started treating it as the point where assumptions become visible and testable. Neither insight alone would have produced that shift — the combination did. This is what systems thinking looks like in practice: understanding how parts interact and inform each other, rather than managing them separately.</p>
+      <p style="margin-top:12px">The practical output is an <strong>"assumption gate"</strong> for future work: before finalising any recommendation, every major claim must have a named assumption, a stated risk if that assumption is wrong, and a decision rule for what happens when evidence changes. My next development target: moving from identifying assumptions I have already made to anticipating <strong>second-order risks I have not yet thought to model.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 06 GOALS ─────────────────────────────────── -->
+<section class="section" id="goals">
+  <div class="section-header">
+    <div class="eyebrow">06 / Goals &amp; Evidence</div>
+    <h2>30/60/90 development plan + supporting credentials.</h2>
+    <p>My development plan responds directly to the gaps revealed by MQBS3010 Capstone feedback. Each phase targets a specific Deloitte M&amp;A Valuations Analyst requirement, benchmarked against the World Economic Forum Future of Jobs 2025 core skills (WEF, 2025). This is not a career wish list — it is a structured response to identified weaknesses.</p>
+  </div>
+
+  <div class="plan-grid">
+    <div class="plan-card" data-phase="30">
+      <div class="plan-num">30 days</div>
+      <div class="plan-title">Modelling Foundation</div>
+      <div class="plan-body">Rebuild one public-company DCF model using a professional colour convention: blue for inputs, black for formulas and orange for intentional hardcodes. The Consultant at Deloitte's insight on feasibility testing shapes this phase: the model must be clear enough for another professional to test without explanation.</div>
+      <div class="plan-source">Deloitte requirement: <span>bespoke financial models, scenario and sensitivity analysis</span></div>
+      <div class="plan-source">Feedback source: <span>Finance peer or current tutor</span></div>
+      <div class="plan-measure"><strong>Success measure</strong>A peer traces every assumption without asking me to explain the model verbally.</div>
+    </div>
+    <div class="plan-card" data-phase="60">
+      <div class="plan-num">60 days</div>
+      <div class="plan-title">Research Application</div>
+      <div class="plan-body">Write two short industry notes using public sources and Capital IQ skills, connecting market drivers to valuation assumptions. Each note must show the analytical chain from market condition to valuation implication — not a list of facts, but a reasoned position.</div>
+      <div class="plan-source">Deloitte requirement: <span>in-depth business, industry and capital markets research and benchmarking</span></div>
+      <div class="plan-source">Feedback source: <span>Finance peer or tutor consultation</span></div>
+      <div class="plan-measure"><strong>Success measure</strong>Each note links at least 3 market drivers to valuation assumptions with stated reasoning.</div>
+    </div>
+    <div class="plan-card" data-phase="90">
+      <div class="plan-num">90 days</div>
+      <div class="plan-title">Client-Ready Memo</div>
+      <div class="plan-body">Prepare a two-page valuation memo with base case, downside case, sensitivity explanation and clear caveats. The memo must meet the same standard I set in the Capstone: readable by someone who has not built the model, with every assumption traceable and every risk explicitly stated.</div>
+      <div class="plan-source">Deloitte requirement: <span>clearly articulated, insightful conclusions in written and verbal form</span></div>
+      <div class="plan-source">Feedback source: <span>Mentor, finance peer or careers adviser</span></div>
+      <div class="plan-measure"><strong>Success measure</strong>Memo revised after external feedback; base case, downside, sensitivity and caveats all present.</div>
+    </div>
+  </div>
+
+  
+</section>
+
+<!-- ── 07 EVIDENCE ─────────────────────────────── -->
+<section class="section" id="evidence">
+  <div class="section-header">
+    <div class="eyebrow">07 / Evidence</div>
+    <h2>LinkedIn profile and professional credentials.</h2>
+    <p>Visual evidence of professional identity, certifications and career development. Every item is connected to a specific portfolio claim. The primary rubric evidence remains the MQBS3010 Capstone project — these items support the career alignment only.</p>
+  </div>
+
+  <div style="margin-bottom:32px">
+    <div class="eyebrow" style="margin-bottom:12px">LinkedIn Profile</div>
+    <div class="ss-grid-2">
+      <div class="ss-wrap"><div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">linkedin.com/in/mahdimrauf — Profile</span></div><img src="img-122572.jpg" alt="LinkedIn Profile"><div class="ss-cap"><strong>Md Mahdi Mahbub Rauf — Banking Consultant at HSBC</strong><span>Wentworth Point, NSW · 272 connections · Open to work (Sydney, On-site/Hybrid) · He/Him · HSBC · Macquarie Business School</span></div></div>
+      <div class="ss-wrap"><div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">linkedin.com/in/mahdimrauf — About</span></div><img src="img-85644.jpg" alt="LinkedIn About"><div class="ss-cap"><strong>About section — Finance-oriented professional</strong><span>Banking, client advisory, retail leadership and financial analysis. Top skills: Financial Analysis · Leadership · Strategic Planning · Data Analysis · Analytical Skills.</span></div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:32px">
+    <div class="eyebrow" style="margin-bottom:12px">Experience &amp; Education</div>
+    <div class="ss-grid">
+      <div class="ss-wrap"><div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">LinkedIn — Experience</span></div><img src="img-123276.jpg" alt="LinkedIn Experience"><div class="ss-cap"><strong>HSBC, Nike, JD Sports, JPMorgan Chase</strong><span>Current roles and internship history. Banking Consultant Apr 2026–Present.</span></div></div>
+      <div class="ss-wrap"><div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">LinkedIn — Experience &amp; Education</span></div><img src="img-151056.jpg" alt="LinkedIn Education"><div class="ss-cap"><strong>JPMorgan, Far More, Macquarie BCom, DRMC</strong><span>GPA 5.5/7 · Top 0.01% ACCG2000 · DRMC ATAR 98.65%</span></div></div>
+      <div class="ss-wrap"><div class="ss-bar"><div class="ss-dot" style="background:#FF5F57"></div><div class="ss-dot" style="background:#FEBC2E"></div><div class="ss-dot" style="background:#28C840"></div><span class="ss-url">LinkedIn — Volunteering &amp; Leadership</span></div><img src="img-144284.jpg" alt="LinkedIn Volunteering"><div class="ss-cap"><strong>DRMC MUN Trustee · MUBSA General Secretary &amp; Head of Events · Applied Finance SA</strong><span>3+ years leadership, governance and student finance community engagement.</span></div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:32px">
+    <div class="eyebrow" style="margin-bottom:12px">Certifications</div>
+    
+  </div>
+
+  <div>
+    <div class="eyebrow" style="margin-bottom:12px">Certificates</div>
+    <div class="cert-grid">
+      <div class="cert-card"><img src="img-218628.jpg" alt="JPMorgan"><div class="cert-info"><strong>JPMorgan Investment Banking</strong><span>May 2023 · M&amp;A targets, auction process, DCF modelling and investment recommendation. Supports Section 03 experience and Plan Phase 30.</span></div></div>
+      <div class="cert-card"><img src="img-89976.jpg" alt="Yale"><div class="cert-info"><strong>Yale — Financial Markets</strong><span>Apr 2026 · Coursera · Prof. Robert J. Shiller · Investment Banking, Derivatives +18 skills. Supports Section 02 skill 01 and Plan Phase 60.</span></div></div>
+      <div class="cert-card"><img src="img-253244.jpg" alt="Capital IQ"><div class="cert-info"><strong>Capital IQ Pro 101 — S&amp;P Global</strong><span>Sep 2025 · Market intelligence, company data and research tools. Directly supports Plan Phase 60 industry research goal.</span></div></div>
+      <div class="cert-card"><img src="img-218512.jpg" alt="Excel FP&A"><div class="cert-info"><strong>Excel for FP&amp;A — LinkedIn Learning</strong><span>Apr 2026 · Financial Planning, Analysis and Microsoft Excel. Directly supports Plan Phase 30 DCF modelling goal.</span></div></div>
+      
+      
+    
+      <div class="cert-card"><img src="img-253244.jpg" alt="NSW Marketing"><div class="cert-info"><strong>NSW Government — Marketing &amp; Communication</strong><span>Jul 2025 · Forage · Communications Planning and Writing for Internal Audiences. Supports Plan Phase 90 written communication standard.</span></div></div>
+      <div class="cert-card"><img src="img-218512.jpg" alt="SAIEP"><div class="cert-info"><strong>Study Australia Industry Experience Program</strong><span>Apr 2023 · Australian Government / Practera · Strategic Planning and Financial Controlling. Australian workplace readiness.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLOSER ────────────────────────────────────── -->
+<div class="closer">
+  <div>
+    <h2>Why Deloitte should consider me.</h2>
+    <p>I am not presenting myself as a finished valuation professional. I am presenting evidence that I know how to develop — that I can identify gaps, seek feedback, work across disciplines and turn ambiguity into a testable position. MQBS3010 taught me that directly.</p>
+    <div class="closer-tags">
+      <span class="closer-tag">Client-ready now</span>
+      <span class="closer-tag">Capstone-tested</span>
+      <span class="closer-tag">Valuation-ready by design</span>
+      <span class="closer-tag">Feedback-ready</span>
+    </div>
+  </div>
+  <div>
+    <p style="color:rgba(255,255,255,.5);font-size:13px;line-height:1.8">
+      <strong style="color:rgba(255,255,255,.8);display:block;margin-bottom:6px">The evidence:</strong>
+      Client-facing discipline — HSBC<br>
+      Commercial awareness — Nike and JD Sports<br>
+      Finance and M&amp;A foundations — JPMorgan, Yale, Capital IQ, Excel FP&amp;A<br>
+      Analytical rigour, feedback discipline, teamwork — MQBS3010 Capstone<br>
+      Self-regulation and lifelong learning — 30/60/90 plan benchmarked to WEF 2025
+    </p>
+  </div>
+</div>
+
+<!-- ── REFERENCES ──────────────────────────────── -->
+<div class="ref-bar">
+  <strong style="color:var(--ink);font-size:10px;letter-spacing:.12em;text-transform:uppercase">References</strong><br><br>
+  World Economic Forum. (2025). <em>The Future of Jobs Report 2025</em>. <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank">https://www.weforum.org/publications/the-future-of-jobs-report-2025/</a><br><br>
+  Industry guest insights based on MQBS3010 guest lecture notes: Consultant at Deloitte, Account Executive at Salesforce, Head of Mobile Network Deployment at Nokia, Senior Business Partner at Accenture, and People Partner at Canva. Job titles used in place of names as per unit requirements.
+</div>
+
+<footer>Md Mahdi Mahbub Rauf — MQBS3010 Employability Portfolio | Deloitte M&amp;A Valuations Career Lens | linkedin.com/in/mahdimrauf</footer>
+
+<script>
+function showTab(btn, panelId) {
+  document.querySelectorAll('.rtab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.rpanel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
